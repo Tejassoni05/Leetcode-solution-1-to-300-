@@ -1,0 +1,62 @@
+// # 1 Plus One Problem (LeetCode)
+
+🚀 **Java DSA Practice – Plus One Problem (LeetCode)**
+
+Today I worked on a very interesting array problem: **“Plus One”** 🔢
+
+👉 Problem:
+Given an integer array `digits` representing a number, increment the number by one and return the resulting array.
+
+---
+
+### 💻 Solution (Java)
+
+```java
+class Solution {
+    public int[] plusOne(int[] digits) {
+
+        for(int i = digits.length - 1; i >= 0; i--) {
+            if(digits[i] == 9) {
+                digits[i] = 0; // carry forward
+            } else {
+                digits[i]++;   // simple increment
+                return digits;
+            }
+        }
+
+        // if all digits were 9
+        int[] nums = new int[digits.length + 1];
+        nums[0] = 1;
+
+        return nums;
+    }
+}
+```
+
+---
+
+### 🧠 Key Concepts
+
+✔ **Carry Forward Logic**
+
+* If digit is 9 → convert to 0 and carry goes left
+* Same like manual addition (999 + 1 = 1000)
+
+✔ **Reverse Traversal**
+
+* Start from last index because addition happens from right side
+
+✔ **Early Return Optimization**
+
+* As soon as a non-9 digit is found → increment and return
+
+✔ **Edge Case Handling**
+
+* When all digits are 9 → need a new array of size `n+1`
+
+✔ **Array Limitation**
+
+* Arrays in Java are fixed size → cannot resize
+* So we create a new array when needed
+
+---
